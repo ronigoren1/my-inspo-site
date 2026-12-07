@@ -16,7 +16,18 @@ function Tile({ photo, onOpen }: { photo: Photo; onOpen: () => void }) {
  * A magazine-style photo wall: photos keep their own shape (nothing is cropped)
  * and flow in columns. Click a photo to see it big; arrow keys move, Esc closes.
  */
-export function Gallery({ photos, columns = 3, empty = "Photographs coming soon." }: { photos: Photo[]; columns?: 2 | 3; empty?: string }) {
+export function Gallery({
+  photos,
+  columns = 3,
+  even = false,
+  empty = "Photographs coming soon.",
+}: {
+  photos: Photo[];
+  columns?: 2 | 3;
+  /** A clean, even grid: every photo the same shape, in rows (used on city pages). Click shows the whole photo. */
+  even?: boolean;
+  empty?: string;
+}) {
   const [index, setIndex] = useState<number | null>(null);
   const close = useCallback(() => setIndex(null), []);
   const move = useCallback((step: number) => setIndex((i) => (i === null ? i : (i + step + photos.length) % photos.length)), [photos.length]);
@@ -41,7 +52,21 @@ export function Gallery({ photos, columns = 3, empty = "Photographs coming soon.
 
   return (
     <>
-      {columns === 2 ? (
+      {even ? (
+        <div className="flex flex-wrap justify-center gap-3 md:gap-5 [&>*]:w-[calc((100%-0.75rem)/2)] md:[&>*]:w-[calc((100%-2.5rem)/3)]">
+          {photos.map((photo, i) => (
+            <button
+              key={photo.folder + photo.file}
+              type="button"
+              onClick={() => setIndex(i)}
+              className="block overflow-hidden"
+              aria-label={`Open ${photo.caption || "photo"}`}
+            >
+              <img src={photo.thumb} alt={photo.caption} loading="lazy" className="zoom aspect-[4/5] w-full object-cover" />
+            </button>
+          ))}
+        </div>
+      ) : columns === 2 ? (
         <>
           {/* phone: one column, in order */}
           <div className="sm:hidden">

@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { AboutPage } from "@/pages/AboutPage";
 import { ArchitecturePage } from "@/pages/ArchitecturePage";
+import { ArtPage } from "@/pages/ArtPage";
 import { BlogPage } from "@/pages/BlogPage";
 import { BooksPage } from "@/pages/BooksPage";
 import { BlogPostPage } from "@/pages/BlogPostPage";
@@ -27,6 +28,7 @@ export function App() {
         <Route path="/architecture" element={<ArchitecturePage />} />
         <Route path="/style" element={<StylePage />} />
         <Route path="/books" element={<BooksPage />} />
+        <Route path="/art" element={<ArtPage />} />
         <Route path="/cinema" element={<CinemaPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />

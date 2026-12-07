@@ -39,10 +39,10 @@ export function CityPage() {
       {city.hasWords && <div className="prose-roni mx-auto mt-16 max-w-2xl px-5" dangerouslySetInnerHTML={{ __html: city.html }} />}
 
       {(!cover || rest.length > 0) && (
-        <div className="mt-16 px-5 md:px-10">
+        <div className="mx-auto mt-16 max-w-6xl px-5 md:px-10">
           <Gallery
             photos={rest}
-            columns={2}
+            even
             empty={city.status === "visited" ? `Photographs from ${city.name} coming soon.` : "One day."}
           />
         </div>
