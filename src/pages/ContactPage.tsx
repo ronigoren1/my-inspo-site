@@ -14,6 +14,13 @@ export function ContactPage() {
   usePageTitle("Contact");
   const [status, setStatus] = useState<Status>("idle");
 
+  /** Opens the visitor's own email app with the message already written - works even if the form service is down. */
+  function openEmail(data: Record<string, FormDataEntryValue>) {
+    const subject = `Message from ${data.name} - via your website`;
+    const body = `${data.message}\n\n${data.name}\n${data.email}`;
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -31,11 +38,14 @@ export function ContactPage() {
           _captcha: "false",
         }),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json || String(json.success) !== "true") throw new Error(json?.message || String(res.status));
       setStatus("sent");
       form.reset();
     } catch {
+      // The form service didn't take it: open the visitor's email app instead, message ready to send.
       setStatus("error");
+      openEmail(data);
     }
   }
 
@@ -92,7 +102,7 @@ export function ContactPage() {
               </button>
               {status === "error" && (
                 <p className="italic-serif text-xl text-cherry">
-                  Something went wrong - please email me directly at {site.email}.
+                  Your email app should open with your message ready - just press send. Or write to {site.email}.
                 </p>
               )}
             </div>

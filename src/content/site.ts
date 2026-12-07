@@ -7,7 +7,7 @@ export const site = {
   name: "Roni Goren",
 
   /** The big italic line that opens the Home page. (An "&" in it is shown in red.) */
-  tagline: "Cities, cinema & the art of a beautiful life",
+  tagline: "Photography & inspiration",
 
   /** The small words at the top of the Home page. */
   topics: ["Cities", "Architecture", "Style", "Cinema"],
