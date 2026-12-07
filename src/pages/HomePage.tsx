@@ -24,11 +24,10 @@ export function HomePage() {
   const arch = photosIn("architecture");
   const style = photosIn("style");
   const stills = photosIn("cinema");
-  // The two cities you've been to with the most photos are featured; the rest are listed.
-  const withPhotos = cities
-    .filter((c) => c.status === "visited" && c.photos.length > 0)
-    .sort((a, b) => b.photos.length - a.photos.length)
-    .slice(0, 2);
+  // The first three cities with photos (in your Cities order) are featured as photo cards.
+  // If there are fewer than three, the last card lists the other cities instead.
+  const allWithPhotos = cities.filter((c) => c.status === "visited" && c.photos.length > 0);
+  const withPhotos = allWithPhotos.slice(0, allWithPhotos.length >= 3 ? 3 : 2);
   const others = cities.filter((c) => c.status === "visited" && !withPhotos.includes(c));
   const visited = cities.filter((c) => c.status === "visited");
 
@@ -86,6 +85,7 @@ export function HomePage() {
               </div>
             </Link>
           ))}
+          {withPhotos.length < 3 && (
           <Link to="/cities" className="group flex aspect-[3/4] flex-col justify-center bg-sand p-8 text-center md:p-12">
             <p className="caps text-soft">{others.length ? "And also" : "All cities"}</p>
             <p className="mt-6 italic-serif text-3xl leading-snug md:text-[2.1rem]">
@@ -93,6 +93,7 @@ export function HomePage() {
             </p>
             <span className="link-line mx-auto mt-8 group-hover:text-cherry">Discover</span>
           </Link>
+          )}
         </div>
       </section>
 

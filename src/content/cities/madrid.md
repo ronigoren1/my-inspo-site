@@ -2,6 +2,7 @@
 name: Madrid
 country: Spain
 status: visited
+order: 3
 ---
 
 <!--

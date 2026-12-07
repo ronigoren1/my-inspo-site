@@ -2,6 +2,7 @@
 name: Budapest
 country: Hungary
 status: visited
+order: 2
 ---
 
 <!--
