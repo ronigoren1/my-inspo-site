@@ -11,7 +11,7 @@ export const about = {
   title: "Hello, I'm Roni",
 
   /** The italic line under the title */
-  intro: "A collector of cities, beautiful buildings and old films.",
+  intro: "An art lover, photographer and inspiration creator.",
 
   /** The paragraphs. Add or remove lines as you like. */
   paragraphs: [
@@ -22,5 +22,5 @@ export const about = {
   ],
 
   /** The short version on the Home page, next to your photo */
-  short: "A collector of cities, beautiful buildings and old films. This is where I keep the places I've loved, the style that inspires me, and the films I could watch a hundred times.",
+  short: "An art lover, photographer and inspiration creator. This is where I keep the places I've loved, the style that inspires me, and the films I could watch a hundred times.",
 };
