@@ -1,6 +1,7 @@
 // The Books page: a little library. Click a cover to read about the book.
 // The books and their texts are in src/content/books.ts; covers in the folder books/covers.
 import { useEffect, useState } from "react";
+import { Gallery } from "@/components/Gallery";
 import { PageHeader } from "@/components/PageHeader";
 import { Picture } from "@/components/Picture";
 import { books, type Book } from "@/content/books";
@@ -44,7 +45,9 @@ function Shelf({ list, onOpen, small }: { list: Book[]; onOpen: (b: Book) => voi
 
 export function BooksPage() {
   usePageTitle("Books");
-  const photos = photosIn("books").slice(0, 2);
+  const allPhotos = photosIn("books");
+  const photos = allPhotos.slice(0, 2);
+  const places = allPhotos.slice(2);
   const [open, setOpen] = useState<Book | null>(null);
 
   useEffect(() => {
@@ -76,10 +79,24 @@ export function BooksPage() {
         <div className="mt-12"><Shelf list={books.library} onOpen={setOpen} /></div>
       </section>
 
+      {books.currentlyReading.length > 0 && (
+        <section className="mx-auto mt-28 max-w-6xl px-5 md:px-10">
+          <h2 className="caps border-b border-ink pb-4 text-center">Currently reading</h2>
+          <div className="mt-12"><Shelf list={books.currentlyReading} onOpen={setOpen} small /></div>
+        </section>
+      )}
+
       {books.nightstand.length > 0 && (
         <section className="mx-auto mt-28 max-w-6xl px-5 md:px-10">
           <h2 className="caps border-b border-line pb-4 text-center text-soft">On my nightstand next</h2>
           <div className="mt-12"><Shelf list={books.nightstand} onOpen={setOpen} small /></div>
+        </section>
+      )}
+
+      {places.length > 0 && (
+        <section className="mx-auto mt-28 max-w-6xl px-5 md:px-10">
+          <h2 className="caps border-b border-line pb-4 text-center text-soft">Bookshops &amp; libraries</h2>
+          <div className="mt-12"><Gallery photos={places} even /></div>
         </section>
       )}
 

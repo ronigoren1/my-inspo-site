@@ -18,7 +18,7 @@ export type Book = {
   why: string;
 };
 
-export const books: { intro: string; library: Book[]; nightstand: Book[] } = {
+export const books: { intro: string; library: Book[]; currentlyReading: Book[]; nightstand: Book[] } = {
   intro: "the books that stayed with me - and the ones waiting on my nightstand.",
 
   library: [
@@ -83,9 +83,37 @@ export const books: { intro: string; library: Book[]; nightstand: Book[] } = {
       why: "",
     },
     {
-      title: "Twisted Love", by: "Ana Huang", year: 2021, cover: "ana-huang.jpg",
-      about: "The first of Ana Huang's Twisted series - the romance novels that are pure, delicious escape.",
+      title: "Siddhartha", by: "Hermann Hesse", year: 1922, cover: "siddhartha.jpg",
+      about: "A young man leaves everything behind to search for the meaning of life - through wealth, love, loss and, finally, a river.",
       why: "",
+    },
+    {
+      title: "Franny and Zooey", by: "J.D. Salinger", year: 1961, cover: "franny-and-zooey.jpg",
+      about: "Two of the Glass siblings in New York, one in crisis and one trying to bring her back - about faith, ego and how to live honestly.",
+      why: "",
+    },
+    {
+      title: "For Esmé - with Love and Squalor", by: "J.D. Salinger", year: 1953, cover: "for-esme.jpg",
+      about: "Salinger's nine short stories, including \"A Perfect Day for Bananafish\" and the title story of a soldier and a girl he meets in wartime England.",
+      why: "",
+    },
+    {
+      title: "The Picture of Dorian Gray", by: "Oscar Wilde", year: 1890, cover: "dorian-gray.jpg",
+      about: "A beautiful young man stays young forever while his portrait ages and darkens with every sin.",
+      why: "",
+    },
+  ],
+
+  currentlyReading: [
+    {
+      title: "The Beautiful and Damned", by: "F. Scott Fitzgerald", year: 1922, cover: "beautiful-and-damned.jpg",
+      about: "Anthony and Gloria, young, glamorous and waiting for an inheritance, in Jazz Age New York.",
+      why: "",
+    },
+    {
+      title: "Breakfast at Tiffany's", by: "Truman Capote", year: 1958, cover: "breakfast-at-tiffanys.jpg",
+      about: "Holly Golightly, a New York café-society girl with no past and a lot of charm, seen through the eyes of her neighbour.",
+      why: "my favorite movie too.",
     },
   ],
 
@@ -93,16 +121,6 @@ export const books: { intro: string; library: Book[]; nightstand: Book[] } = {
     {
       title: "Shoe Dog", by: "Phil Knight", year: 2016, cover: "shoe-dog.jpg",
       about: "Phil Knight's memoir of building Nike, from selling shoes out of his car to a global brand.",
-      why: "",
-    },
-    {
-      title: "Shōgun", by: "James Clavell", year: 1975, cover: "shogun.jpg",
-      about: "An English navigator shipwrecked in feudal Japan, caught between warlords, honour and love.",
-      why: "",
-    },
-    {
-      title: "The Kite Runner", by: "Khaled Hosseini", year: 2003, cover: "kite-runner.jpg",
-      about: "A friendship between two boys in Kabul, a betrayal, and the long road back to make it right.",
       why: "",
     },
   ],
