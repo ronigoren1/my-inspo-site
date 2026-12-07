@@ -5,7 +5,7 @@ export function PageHeader({ label, title, children }: { label?: string; title: 
   return (
     <header className="reveal px-5 pb-16 pt-20 text-center md:pb-24 md:pt-32">
       {label && <p className="caps text-soft">{label}</p>}
-      <h1 className="mt-5 text-[clamp(2.6rem,11vw,8.5rem)]">{title}</h1>
+      <h1 className="display-caps mt-5 text-[clamp(1.9rem,6.2vw,5.2rem)]">{title}</h1>
       {children && <div className="mx-auto mt-8 max-w-xl italic-serif text-2xl leading-snug text-soft">{children}</div>}
     </header>
   );

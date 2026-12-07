@@ -53,7 +53,7 @@ export function ContactPage() {
     <section className="grid gap-16 px-5 pb-10 pt-16 md:grid-cols-12 md:gap-6 md:px-10 md:pt-28">
       <div className="md:col-span-5">
         <p className="caps reveal text-soft">Contact</p>
-        <h1 className="reveal mt-6 text-[clamp(3rem,7vw,7rem)] leading-[0.95]">Write to me</h1>
+        <h1 className="display-caps reveal mt-6 text-[clamp(1.9rem,4.6vw,4.4rem)]">Write to me</h1>
         <p className="reveal mt-8 max-w-md italic-serif text-2xl leading-snug text-soft">{site.contactIntro}</p>
 
         <p className="caps mt-16 text-soft">Email</p>

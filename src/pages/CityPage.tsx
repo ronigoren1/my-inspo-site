@@ -24,13 +24,13 @@ export function CityPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
           <div className="reveal absolute inset-x-0 bottom-0 px-5 pb-12 text-center text-paper md:pb-16">
             <p className="caps text-paper/80">{city.country}</p>
-            <h1 className="mt-4 text-[clamp(3rem,12vw,10rem)] leading-[0.95]">{city.name}</h1>
+            <h1 className="display-caps mt-4 text-[clamp(2.2rem,8vw,7rem)]">{city.name}</h1>
           </div>
         </section>
       ) : (
         <header className="reveal px-5 pb-16 pt-20 text-center md:pt-32">
           <p className="caps text-soft">{city.country}{statusLabel[city.status] && ` · ${statusLabel[city.status]}`}</p>
-          <h1 className="mt-5 text-[clamp(3rem,12vw,10rem)] leading-[0.95]">{city.name}</h1>
+          <h1 className="display-caps mt-5 text-[clamp(2.2rem,8vw,7rem)]">{city.name}</h1>
         </header>
       )}
 
@@ -51,7 +51,7 @@ export function CityPage() {
       {next && next !== city && (
         <Link to={`/cities/${next.slug}`} className="group mt-32 block border-y border-line py-16 text-center">
           <span className="caps text-soft">Next city</span>
-          <span className="mt-4 block font-display text-[clamp(2.6rem,9vw,6rem)] group-hover:italic group-hover:text-cherry">{next.name}</span>
+          <span className="mt-4 block display-caps text-[clamp(1.8rem,5.5vw,4rem)] group-hover:text-cherry">{next.name}</span>
         </Link>
       )}
     </>

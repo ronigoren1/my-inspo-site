@@ -40,7 +40,7 @@ export function CitiesPage() {
                         {c.photos[0] && (
                           <img src={c.photos[0].thumb} alt="" className="h-16 w-12 object-cover md:hidden" />
                         )}
-                        <span className="min-w-0 font-display text-[2rem] leading-none group-hover:italic group-hover:text-cherry md:text-5xl">{c.name}</span>
+                        <span className="display-caps min-w-0 text-[1.4rem] leading-none group-hover:text-cherry md:text-[2.4rem]">{c.name}</span>
                         <span className="caps ml-auto shrink-0 text-right text-soft">
                           {c.country}
                           {c.photos.length > 0 && <span className="text-cherry"> · {c.photos.length}</span>}

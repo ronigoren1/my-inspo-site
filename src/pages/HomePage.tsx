@@ -12,7 +12,7 @@ import { PostCard } from "./BlogPage";
 function SectionTitle({ title, to, label }: { title: string; to: string; label: string }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-5 md:px-10">
-      <h2 className="text-[clamp(2.4rem,7vw,4.5rem)]">{title}</h2>
+      <h2 className="display-caps text-[clamp(1.7rem,4.2vw,3.4rem)]">{title}</h2>
       <Link to={to} className="link-line shrink-0">{label}</Link>
     </div>
   );
@@ -38,7 +38,7 @@ export function HomePage() {
         <div className="grid flex-1 content-center items-center gap-10 md:grid-cols-12 md:gap-6">
           <div className="order-2 md:order-1 md:col-span-7">
             <p className="caps reveal text-soft">{site.topics.join("  ·  ")}</p>
-            <h1 className="reveal mt-6 font-display text-[clamp(3rem,7.4vw,8rem)] italic leading-[0.98] tracking-[-0.015em] md:mt-10">
+            <h1 className="display-caps reveal mt-6 text-[clamp(1.6rem,5.4vw,5.6rem)] md:mt-10">
               {site.tagline.split("&").map((part, i, all) => (
                 <span key={i}>
                   {part}
@@ -58,7 +58,7 @@ export function HomePage() {
 
         {/* the cities, drifting slowly along the bottom */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden overflow-hidden whitespace-nowrap border-t border-line pb-3 pt-4 md:block" aria-hidden>
-          <div className="marquee inline-block font-display text-[4.5rem] italic leading-none text-ink/10">
+          <div className="marquee display-caps inline-block text-[3.4rem] leading-none text-ink/10">
             {[...visited, ...visited].map((c, i) => <span key={i} className="mx-8">{c.name}</span>)}
           </div>
         </div>
@@ -67,7 +67,7 @@ export function HomePage() {
       {/* ── Hi: a few words about you ── */}
       <section id="hello" className="mx-auto flex max-w-3xl scroll-mt-20 flex-col items-center px-5 pt-28 text-center md:pt-40">
         <p className="caps text-soft">About</p>
-        <h2 className="mt-5 text-[clamp(2.8rem,6vw,5.5rem)] leading-[1]">{about.title}</h2>
+        <h2 className="display-caps mt-5 text-[clamp(1.8rem,4.4vw,3.8rem)]">{about.title}</h2>
         <p className="mt-8 max-w-xl italic-serif text-2xl leading-snug text-soft md:text-[1.75rem]">{about.short}</p>
         <Link to="/about" className="link-line mt-10 inline-block">More about me</Link>
       </section>
@@ -80,7 +80,7 @@ export function HomePage() {
             <Link key={c.slug} to={`/cities/${c.slug}`} className="group">
               <Picture photo={c.photos[0]} className="aspect-[3/4]" />
               <div className="mt-4 flex items-baseline justify-between">
-                <h3 className="text-3xl group-hover:italic">{c.name}</h3>
+                <h3 className="display-caps text-xl group-hover:text-cherry md:text-2xl">{c.name}</h3>
                 <span className="caps text-soft">{c.country}</span>
               </div>
             </Link>
@@ -122,7 +122,7 @@ export function HomePage() {
         <Picture photo={stills[0]} className="aspect-[4/5] md:aspect-auto md:min-h-[90vh]" position="center 60%" />
         <div className="flex flex-col justify-center bg-ink px-8 py-20 text-paper md:px-20">
           <p className="caps text-paper/50">Cinema</p>
-          <h2 className="mt-5 text-5xl md:text-7xl">Films I love</h2>
+          <h2 className="display-caps mt-5 text-[clamp(1.8rem,4vw,3.4rem)]">Films I love</h2>
           <ul className="mt-10 space-y-2">
             {cinema.favourites.slice(0, 6).map(({ title: f }) => (
               <li key={f} className="italic-serif text-2xl md:text-3xl">{f}</li>

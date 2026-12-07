@@ -9,7 +9,7 @@ export function AboutPage() {
   return (
     <section className="mx-auto flex max-w-3xl flex-col items-center px-5 pb-10 pt-20 text-center md:pt-32">
       <p className="caps reveal text-soft">About</p>
-      <h1 className="reveal mt-6 text-[clamp(3rem,8vw,7.5rem)] leading-[0.95]">{about.title}</h1>
+      <h1 className="display-caps reveal mt-6 text-[clamp(1.9rem,5.5vw,4.8rem)]">{about.title}</h1>
       <p className="reveal mt-8 italic-serif text-2xl leading-snug text-cherry md:text-3xl">{about.intro}</p>
       <div className="mt-12 max-w-2xl space-y-6 font-serif text-xl leading-relaxed md:text-[1.4rem]">
         {about.paragraphs.map((p, i) => (
