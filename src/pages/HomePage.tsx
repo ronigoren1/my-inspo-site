@@ -20,7 +20,6 @@ function SectionTitle({ title, to, label }: { title: string; to: string; label: 
 
 export function HomePage() {
   usePageTitle();
-  const portrait = photosIn("about")[0];
   const opening = photosIn("home");
   const arch = photosIn("architecture");
   const style = photosIn("style");
@@ -66,17 +65,12 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── Hello: your portrait and a few words ── */}
-      <section id="hello" className="grid scroll-mt-20 items-center gap-10 px-5 pt-28 md:grid-cols-12 md:gap-6 md:px-10 md:pt-40">
-        <Link to="/about" className="md:col-span-5">
-          <Picture photo={portrait} className="aspect-[4/5]" position="center 30%" />
-        </Link>
-        <div className="md:col-span-6 md:col-start-7">
-          <p className="caps text-soft">About</p>
-          <h2 className="mt-5 text-[clamp(2.8rem,6vw,5.5rem)] leading-[1]">{about.title}</h2>
-          <p className="mt-8 max-w-lg italic-serif text-2xl leading-snug text-soft md:text-[1.75rem]">{about.short}</p>
-          <Link to="/about" className="link-line mt-10 inline-block">More about me</Link>
-        </div>
+      {/* ── Hi: a few words about you ── */}
+      <section id="hello" className="mx-auto flex max-w-3xl scroll-mt-20 flex-col items-center px-5 pt-28 text-center md:pt-40">
+        <p className="caps text-soft">About</p>
+        <h2 className="mt-5 text-[clamp(2.8rem,6vw,5.5rem)] leading-[1]">{about.title}</h2>
+        <p className="mt-8 max-w-xl italic-serif text-2xl leading-snug text-soft md:text-[1.75rem]">{about.short}</p>
+        <Link to="/about" className="link-line mt-10 inline-block">More about me</Link>
       </section>
 
       {/* ── Cities ── */}
