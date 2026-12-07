@@ -9,7 +9,7 @@ export function ArtPage() {
   return (
     <>
       <PageHeader title="Art">{art.intro || null}</PageHeader>
-      <div className="px-5 md:px-10"><Gallery photos={photosIn("art")} empty="The gallery opens soon." /></div>
+      <div className="mx-auto max-w-6xl px-5 md:px-10"><Gallery photos={photosIn("art")} even empty="The gallery opens soon." /></div>
     </>
   );
 }
