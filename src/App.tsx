@@ -4,6 +4,7 @@ import { Layout } from "@/components/Layout";
 import { AboutPage } from "@/pages/AboutPage";
 import { ArchitecturePage } from "@/pages/ArchitecturePage";
 import { BlogPage } from "@/pages/BlogPage";
+import { BooksPage } from "@/pages/BooksPage";
 import { BlogPostPage } from "@/pages/BlogPostPage";
 import { CitiesPage } from "@/pages/CitiesPage";
 import { CityPage } from "@/pages/CityPage";
@@ -25,6 +26,7 @@ export function App() {
         <Route path="/cities/:slug" element={<CityPage />} />
         <Route path="/architecture" element={<ArchitecturePage />} />
         <Route path="/style" element={<StylePage />} />
+        <Route path="/books" element={<BooksPage />} />
         <Route path="/cinema" element={<CinemaPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />

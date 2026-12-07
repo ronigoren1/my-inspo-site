@@ -34,6 +34,7 @@ export const site = {
   ],
   menuRight: [
     { to: "/style", label: "Style" },
+    { to: "/books", label: "Books" },
     { to: "/cinema", label: "Cinema" },
     { to: "/contact", label: "Contact" },
   ],
