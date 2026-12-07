@@ -1,6 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Photo } from "@/lib/photos";
 
+function Tile({ photo, onOpen }: { photo: Photo; onOpen: () => void }) {
+  return (
+    <figure className="mb-4 break-inside-avoid md:mb-6">
+      <button type="button" onClick={onOpen} className="block w-full overflow-hidden" aria-label={`Open ${photo.caption || "photo"}`}>
+        <img src={photo.thumb} alt={photo.caption} loading="lazy" className="zoom w-full" />
+      </button>
+      {photo.caption && <figcaption className="mt-3 italic-serif text-lg">{photo.caption}</figcaption>}
+    </figure>
+  );
+}
+
 /**
  * A magazine-style photo wall: photos keep their own shape (nothing is cropped)
  * and flow in columns. Click a photo to see it big; arrow keys move, Esc closes.
@@ -30,16 +41,28 @@ export function Gallery({ photos, columns = 3, empty = "Photographs coming soon.
 
   return (
     <>
-      <div className={`gap-4 md:gap-6 ${columns === 2 ? "columns-1 sm:columns-2" : "columns-2 lg:columns-3"}`}>
-        {photos.map((photo, i) => (
-          <figure key={photo.folder + photo.file} className="mb-4 break-inside-avoid md:mb-6">
-            <button type="button" onClick={() => setIndex(i)} className="block w-full overflow-hidden" aria-label={`Open ${photo.caption || "photo"}`}>
-              <img src={photo.thumb} alt={photo.caption} loading="lazy" className="zoom w-full" />
-            </button>
-            {photo.caption && <figcaption className="mt-3 italic-serif text-lg">{photo.caption}</figcaption>}
-          </figure>
-        ))}
-      </div>
+      {columns === 2 ? (
+        <>
+          {/* phone: one column, in order */}
+          <div className="sm:hidden">
+            {photos.map((photo, i) => <Tile key={photo.folder + photo.file} photo={photo} onOpen={() => setIndex(i)} />)}
+          </div>
+          {/* larger screens: photos alternate left / right, so neighbours side by side match */}
+          <div className="hidden grid-cols-2 items-start gap-6 sm:grid">
+            {[0, 1].map((col) => (
+              <div key={col}>
+                {photos.map((photo, i) =>
+                  i % 2 === col ? <Tile key={photo.folder + photo.file} photo={photo} onOpen={() => setIndex(i)} /> : null,
+                )}
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="columns-2 gap-4 md:gap-6 lg:columns-3">
+          {photos.map((photo, i) => <Tile key={photo.folder + photo.file} photo={photo} onOpen={() => setIndex(i)} />)}
+        </div>
+      )}
 
       {current && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-paper p-4 md:p-12" onClick={close} role="dialog" aria-modal="true">

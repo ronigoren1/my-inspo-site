@@ -8,7 +8,7 @@
 
 export const about = {
   /** The big title */
-  title: "Hi, I'm Roni",
+  title: "Hi I'm Roni",
 
   /** The italic line under the title */
   intro: "A collector of cities, beautiful buildings and old films.",
