@@ -124,7 +124,7 @@ export function HomePage() {
           <p className="caps text-paper/50">Cinema</p>
           <h2 className="mt-5 text-5xl md:text-7xl">Films I love</h2>
           <ul className="mt-10 space-y-2">
-            {cinema.films.slice(0, 6).map((f) => (
+            {cinema.favourites.slice(0, 6).map(({ title: f }) => (
               <li key={f} className="italic-serif text-2xl md:text-3xl">{f}</li>
             ))}
           </ul>
