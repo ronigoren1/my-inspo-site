@@ -15,6 +15,7 @@ export const about = {
 
   /** The paragraphs. Add or remove lines as you like. */
   paragraphs: [
+    "I believe life should be extraordinary.",
     "I'm happiest walking through a city I don't know yet - looking up at balconies, getting lost in bookshops, ordering one more coffee.",
     "This is where I keep it all: the places I've loved, the buildings that stopped me in the street, the style that inspires me, and the films I could watch a hundred times.",
     "Milan, Rome, Como, Paris, Vienna, Budapest, Bangkok, Madrid and Tel Aviv - so far.",

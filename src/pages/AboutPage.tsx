@@ -12,7 +12,9 @@ export function AboutPage() {
       <h1 className="reveal mt-6 text-[clamp(3rem,8vw,7.5rem)] leading-[0.95]">{about.title}</h1>
       <p className="reveal mt-8 italic-serif text-2xl leading-snug text-cherry md:text-3xl">{about.intro}</p>
       <div className="mt-12 max-w-2xl space-y-6 font-serif text-xl leading-relaxed md:text-[1.4rem]">
-        {about.paragraphs.map((p) => <p key={p}>{p}</p>)}
+        {about.paragraphs.map((p, i) => (
+          <p key={p} className={i === 0 ? "font-display text-3xl italic leading-snug md:text-4xl" : ""}>{p}</p>
+        ))}
       </div>
       <div className="mt-14 flex flex-wrap justify-center gap-8">
         <Link to="/cities" className="link-line">My cities</Link>
