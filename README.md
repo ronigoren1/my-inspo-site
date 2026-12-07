@@ -1,6 +1,6 @@
 # Roni Goren
 
-My site: Blog · Cities · Architecture · Style · Cinema · Contact.
+My site: About · Blog · Cities · Style · Books · Art · Cinema · Contact.
 
 Every change you save on GitHub goes live on the site by itself, about a minute later.
 
@@ -12,7 +12,6 @@ Every change you save on GitHub goes live on the site by itself, about a minute 
 |---|---|
 | My name, the line over the top photo, the red quote, email, Instagram, menu | `src/content/site.ts` |
 | The list of films on the Cinema page | `src/content/cinema.ts` |
-| Architects / intro on Architecture | `src/content/architecture.ts` |
 | A city's text (my feelings, tips) | `src/content/cities/<city>.md` |
 | Colours and fonts | top of `src/styles.css` |
 
@@ -26,7 +25,6 @@ Your photos live in folders at the **top** of the project (the first page you se
 |---|---|
 | `home` | The two big photos at the top of the Home page (the first two) |
 | `cities` → one folder per city, e.g. `cities/paris` | That city's page. The first photo is the big cover. The folder can be named like the city: `Tel Aviv`, `Firenze`, `paris`… |
-| `architecture` | Architecture gallery (first 3 also on Home) |
 | `style` | Style gallery (first 4 also on Home) |
 | `cinema` | Cinema page. **The file name becomes the caption**, e.g. `Roman Holiday.jpg` |
 | `blog` | Photos for blog posts |

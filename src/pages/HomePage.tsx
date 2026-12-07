@@ -21,7 +21,6 @@ function SectionTitle({ title, to, label }: { title: string; to: string; label: 
 export function HomePage() {
   usePageTitle();
   const opening = photosIn("home");
-  const arch = photosIn("architecture");
   const style = photosIn("style");
   const stills = photosIn("cinema");
   // The first three cities with photos (in your Cities order) are featured as photo cards.
@@ -101,20 +100,6 @@ export function HomePage() {
       <section className="mx-5 mt-28 border-y border-line py-24 text-center md:mx-10 md:mt-40 md:py-36">
         <p className="mx-auto max-w-5xl font-display text-[clamp(2.2rem,5.5vw,5rem)] italic leading-[1.1] text-cherry">“{site.quote}”</p>
         <p className="caps mt-10 text-soft">{site.quoteBy}</p>
-      </section>
-
-      {/* ── Architecture: one large photo, two smaller ones ── */}
-      <section className="pt-28 md:pt-40">
-        <SectionTitle title="Architecture" to="/architecture" label="The gallery" />
-        <div className="mt-12 grid grid-cols-12 gap-5 px-5 md:gap-6 md:px-10">
-          <Link to="/architecture" className="col-span-12 md:col-span-7">
-            <Picture photo={arch[0]} className="aspect-[4/5]" />
-          </Link>
-          <div className="col-span-12 grid grid-cols-2 gap-5 md:col-span-4 md:col-start-9 md:grid-cols-1 md:gap-6">
-            <Link to="/architecture" className="md:mt-24"><Picture photo={arch[1]} className="aspect-[3/4]" /></Link>
-            <Link to="/architecture"><Picture photo={arch[2]} className="aspect-[3/4]" /></Link>
-          </div>
-        </div>
       </section>
 
       {/* ── Cinema ── */}

@@ -19,14 +19,14 @@ export type Photo = {
 // (Photos inside "photos/…" or "src/photos/…" are found too, so nothing breaks if a folder ends up there.)
 const thumbs = import.meta.glob<string>(
   [
-    "/{about,home,architecture,style,cinema,blog,cities,books,art}/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP,Jpg,Jpeg,Png}",
+    "/{about,home,style,cinema,blog,cities,books,art}/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP,Jpg,Jpeg,Png}",
     "/{photos,src/photos}/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP,Jpg,Jpeg,Png}",
   ],
   { eager: true, import: "default", query: { w: "900", format: "webp", withoutEnlargement: "" } },
 );
 const fulls = import.meta.glob<string>(
   [
-    "/{about,home,architecture,style,cinema,blog,cities,books,art}/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP,Jpg,Jpeg,Png}",
+    "/{about,home,style,cinema,blog,cities,books,art}/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP,Jpg,Jpeg,Png}",
     "/{photos,src/photos}/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP,Jpg,Jpeg,Png}",
   ],
   { eager: true, import: "default", query: { w: "2000", format: "webp", withoutEnlargement: "" } },
@@ -71,7 +71,7 @@ const all: Photo[] = Object.keys(thumbs)
   })
   .sort((a, b) => a.file.localeCompare(b.file, undefined, { numeric: true, sensitivity: "base" }));
 
-/** All photos in a folder, e.g. photosIn("architecture") or photosIn("cities", "Tel Aviv"). */
+/** All photos in a folder, e.g. photosIn("style") or photosIn("cities", "Tel Aviv"). */
 export function photosIn(...folder: string[]): Photo[] {
   const want = folder.map(normalize).join("/");
   return all.filter((p) => p.folder === want);

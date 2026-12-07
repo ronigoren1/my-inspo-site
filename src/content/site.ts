@@ -10,7 +10,7 @@ export const site = {
   tagline: "Photography & inspiration",
 
   /** The small words at the top of the Home page. */
-  topics: ["Cities", "Architecture", "Style", "Cinema"],
+  topics: ["Cities", "Style", "Books", "Cinema"],
 
   /** The quote in the red band on the Home page. */
   quote: "I'm going to give myself everything I deserve.",
@@ -30,10 +30,9 @@ export const site = {
     { to: "/about", label: "About" },
     { to: "/blog", label: "Blog" },
     { to: "/cities", label: "Cities" },
-    { to: "/architecture", label: "Architecture" },
+    { to: "/style", label: "Style" },
   ],
   menuRight: [
-    { to: "/style", label: "Style" },
     { to: "/books", label: "Books" },
     { to: "/art", label: "Art" },
     { to: "/cinema", label: "Cinema" },

@@ -1,8 +1,7 @@
 // Which web address shows which page.
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 import { AboutPage } from "@/pages/AboutPage";
-import { ArchitecturePage } from "@/pages/ArchitecturePage";
 import { ArtPage } from "@/pages/ArtPage";
 import { BlogPage } from "@/pages/BlogPage";
 import { BooksPage } from "@/pages/BooksPage";
@@ -25,7 +24,7 @@ export function App() {
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/cities" element={<CitiesPage />} />
         <Route path="/cities/:slug" element={<CityPage />} />
-        <Route path="/architecture" element={<ArchitecturePage />} />
+        <Route path="/architecture" element={<Navigate to="/cities" replace />} />
         <Route path="/style" element={<StylePage />} />
         <Route path="/books" element={<BooksPage />} />
         <Route path="/art" element={<ArtPage />} />
