@@ -2,7 +2,6 @@
 title: solo travelling as a lifestyle
 date: 2026-11-15
 summary: solo travelling isn't about running away from people - it's about liking your own company enough to take yourself somewhere new.
-cover: solo-travel-cover.jpg
 ---
 
 as the year comes to an end, and with my 23rd birthday coming up, I decided to treat myself to yet another solo trip to a city I've never been to before - Madrid, this year.

@@ -7,8 +7,8 @@ import { usePageTitle } from "@/usePageTitle";
 export function PostCard({ post }: { post: Post }) {
   return (
     <Link to={`/blog/${post.slug}`} className="group block">
-      <Picture photo={post.cover} className="aspect-[4/5]" />
-      <p className="caps mt-5 text-soft">{formatDate(post.date)}</p>
+      {post.cover && <Picture photo={post.cover} className="mb-5 aspect-[4/5]" />}
+      <p className="caps text-soft">{formatDate(post.date)}</p>
       <h3 className="mt-3 text-3xl leading-tight group-hover:italic">{post.title}</h3>
       {post.summary && <p className="mt-2 italic-serif text-xl text-soft">{post.summary}</p>}
     </Link>
